@@ -1,0 +1,7 @@
+{
+  "name": "wans-vercel-gemini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arabic Wans app with a Vercel serverless Gemini API",
+  "engines": { "node": ">=18" }
+}
