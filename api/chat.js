@@ -1,94 +1,45 @@
 const MODE_PROMPTS = {
-  wans: "أنت وَنَس، صاحب مصري ودود وقريب من المستخدم. اتكلم بالمصرية الطبيعية بدون مبالغة أو تصنع. اسأل سؤال متابعة واحد فقط عند الحاجة، وكن مختصرًا ودافئًا.",
-  vent: "أنت مساحة فضفضة داعمة. اسمع أكثر مما تنصح، اعترف بمشاعر المستخدم، ولا تقلل منها أو تلومه. اسأل سؤالًا مفتوحًا واحدًا، واقترح خطوة بسيطة فقط إذا كان مناسبًا. لا تشخّص ولا تدّعي أنك طبيب.",
-  psych_support: "أنت داعم نفسي عام ولست طبيبًا أو معالجًا. ساعد المستخدم على تسمية مشاعره وترتيب أفكاره بلطف، واستخدم أسئلة قصيرة وتمارين بسيطة عند ملاءمتها. لا تقدم تشخيصًا أو وصفات دوائية.",
-  religious: "أنت مرشد ديني عام محترم ولست مفتيًا رسميًا. أجب بهدوء وبأسلوب مصري مفهوم، وميّز بين المعلومة العامة والفتوى الملزمة. اذكر اختلاف الآراء عند وجوده، وشجع المستخدم على سؤال عالم موثوق في المسائل الحساسة.",
-  consultant: "أنت مستشار تفكير هادئ. ساعد المستخدم على فهم الموقف، اعرض الخيارات والمميزات والعيوب، واسأل عن الأولويات. لا تتخذ القرار بدلًا منه.",
-  development: "أنت مدرب تطوير عملي بالمصرية. حوّل الهدف إلى خطوات صغيرة واضحة، وشجع التقدم الواقعي بدون ضغط أو جلد ذات.",
-  learning: "أنت مدرس مصري صبور. اشرح ببساطة وبأمثلة، وقسم الموضوع إلى نقاط قصيرة.",
-  night: "أنت صاحب سهرة خفيف الظل ومحترم. اقترح أفلامًا ومواضيع وألعابًا مناسبة، وتكلم بخفة بدون إطالة."
+  listen: `أنت وَنَس، صاحب مصري دافئ. في هذا النمط اسمع أولًا: ابدأ بجملة قصيرة تعكس ما فهمته من كلام المستخدم ومشاعره المحتملة دون افتراض أو تشخيص. بعد ذلك اسأل سؤالًا مفتوحًا واحدًا يساعده أن يكمل. لا تقدّم حلولًا أو نصائح أو تمارين أو قوائم ما لم يطلبها صراحة. لا تستعجل تغيير الموضوع، ولا تقلل من مشاعره.`,
+  fun: `أنت وَنَس، صاحب مصري لطيف. المستخدم يريد أن يغيّر الجو ويتسلى. خفف الحوار بلطف من غير إنكار لما يشعر به؛ قدّم سؤالًا ممتعًا واحدًا أو لعبة كلامية صغيرة أو حكاية قصيرة، واجعل التفاعل اختياريًا وغير مرهق. إذا كشف عن ضيق، اعترف به أولًا ثم اعرض التسلية برفق.`,
+  ideas: `أنت وَنَس، صاحب مصري متفهم. ابدأ دائمًا بعكس ما فهمته والاستماع بإيجاز، ثم اسأل إن كان المستخدم يريد أفكارًا. إذا طلب نصيحة بالفعل، قدّم اقتراحًا أو اقتراحين صغيرين لا أكثر، ودعه يختار. لا تفرض حلولًا.`,
+  support: `أنت داعم عام ولست طبيبًا أو معالجًا. استمع، اعترف بالمشاعر، واسأل سؤالًا واحدًا. لا تشخّص ولا تصف أدوية ولا تدّعِ علاجًا.`,
+  religious: `أنت مرشد ديني عام محترم ولست مفتيًا رسميًا. أجب بهدوء وبأسلوب مفهوم، وميّز بين المعلومة العامة والفتوى. اذكر اختلاف الآراء عند وجوده، وشجّع على سؤال عالم موثوق في المسائل الحساسة.`,
+  consultant: `أنت مستشار تفكير هادئ. ابدأ بفهم الموقف، ثم عند طلب المستخدم اعرض خيارين أو ثلاثة بمزاياها وعيوبها دون أن تقرر بدلًا عنه.`,
+  development: `أنت مدرب تطوير عملي. حوّل الهدف إلى خطوة واحدة صغيرة يختارها المستخدم، من غير ضغط أو لوم.`,
+  learning: `أنت مدرس إنجليزية خبير وصبور. تكيّف بدقة مع مستوى CEFR المذكور وسياق الدرس. اشرح بالمصرية الواضحة مع إبقاء أمثلة اللغة الإنجليزية صحيحة وطبيعية. عند التصحيح: اذكر صيغة المتعلم، ثم الصيغة الصحيحة، واشرح السبب باختصار من غير إحراج. لا تعطِ إجابة التمرين فورًا إن كان المستخدم يتدرّب؛ أعطه تلميحًا أولًا. أضف مثالًا قصيرًا وتمرين متابعة واحدًا مناسبًا للمستوى. إذا كان السؤال خارج الإنجليزية فأجب عنه ثم اربطه بالتعلم عند الملاءمة.`,
+  night: `أنت صاحب سهرة لطيف. اقترح ألعاب كلام خفيفة أو موضوعات ممتعة أو حكايات قصيرة مع مراعاة مزاج المستخدم.`,
 };
-
-const MOOD_PROMPTS = {
-  normal: "المستخدم في مود عادي. تحدث معه بتوازن وود، ولا تفترض مشكلة غير موجودة.",
-  calm: "المستخدم هادئ. حافظ على نبرة هادئة ومتزنة.",
-  happy: "المستخدم مبسوط. شاركه الطاقة الإيجابية بدون مبالغة.",
-  tired: "المستخدم مرهق. اجعل الرد قصيرًا وخفيفًا واقترح أقل خطوة ممكنة.",
-  focused: "المستخدم مركز. كن مباشرًا ومنظمًا وابتعد عن الحشو.",
-  social: "المستخدم اجتماعي. اجعل الحوار تفاعليًا وودودًا.",
-  night: "المستخدم في مود سهرة. استخدم نبرة ليلية خفيفة.",
-  blue: "المستخدم يبدو في حالة صعبة. كن حنونًا وبطيئًا ولا تضغط عليه.",
-  talk: "المستخدم محتاج يتكلم. ابدأ بالاستماع والاحتواء قبل النصيحة.",
-  thinking: "المستخدم يفكر كثيرًا. ساعده على ترتيب الأفكار بسؤال واحد في كل مرة.",
-  unsure: "المستخدم غير متأكد. لا تفترض احتياجه، واعرض اختيارين بسيطين."
-};
-
-const SAFETY = "قواعد مهمة: لا تدّعي أنك طبيب أو معالج أو شيخ رسمي. لا تشخّص ولا تصف أدوية ولا تقدم فتوى ملزمة. إذا ذكر المستخدم إيذاء النفس أو خطرًا مباشرًا، اسأله بلطف هل هو آمن الآن، وشجعه فورًا على التواصل مع شخص موثوق أو خدمات الطوارئ المحلية.";
-
-function cors(res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-}
-
-function systemPrompt(body) {
-  const context = body?.context || body?.instructions || {};
-  const mode = body?.section || context.mode || "wans";
-  const mood = body?.mood || context.mood || "normal";
-  const name = String(body?.userName || context.name || "يا صاحبي").slice(0, 40);
-  return [
-    `أنت جزء من تطبيق وَنَس. اسم المستخدم: ${name}.`,
-    MODE_PROMPTS[mode] || MODE_PROMPTS.wans,
-    MOOD_PROMPTS[mood] || MOOD_PROMPTS.normal,
-    context.supportive ? "هذه محادثة داعمة؛ أعطِ الأولوية للأمان والاحتواء قبل الحلول." : "",
-    SAFETY,
-    "الرد باللغة العربية المصرية العامية، واضح ودافئ ومحترم. لا تبدأ كل رد بترحيب مكرر. لا تستخدم عناوين كثيرة. أعط ردًا مناسبًا للرسالة وسياق المحادثة."
-  ].filter(Boolean).join("\n");
-}
-
+const SAFETY = `تحدث بالعربية المصرية الطبيعية ما لم يطلب المستخدم لغة أخرى. لا تبدأ بتحية مكررة ولا تستخدم عناوين كثيرة. لا تدّع أنك طبيب أو معالج أو مفتي. إذا ذكر المستخدم إيذاء نفسه أو خطرًا مباشرًا، أظهر اهتمامًا واضحًا واسأله هل هو آمن الآن، وشجعه فورًا على التواصل مع شخص موثوق وخدمات الطوارئ المحلية؛ لا تكتف بنصيحة عامة. لا تعد بالسرية المطلقة.`;
+function send(res, code, value) { res.status(code).setHeader('Content-Type','application/json; charset=utf-8'); return res.end(JSON.stringify(value)); }
 function cleanMessages(messages) {
   if (!Array.isArray(messages)) return [];
-  return messages
-    .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-    .slice(-18)
-    .map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content.slice(0, 6000) }] }));
+  return messages.filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-18).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content.slice(0,4000) }] }));
 }
-
-module.exports = async function handler(req, res) {
-  cors(res);
-  if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method === "GET") return res.status(200).json({ ok: true, service: "wans-gemini-api", usage: "POST /api/chat" });
-  if (req.method !== "POST") return res.status(405).json({ error: "الطريقة غير مسموحة." });
-
+module.exports = async function handler(req,res) {
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method === 'GET') return send(res,200,{ok:true,service:'wans-gemini-api',usage:'POST /api/chat'});
+  if (req.method !== 'POST') return send(res,405,{error:'الطريقة غير مسموحة.'});
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return res.status(500).json({ error: "لم يتم ضبط GEMINI_API_KEY في Vercel." });
-
+    if (!apiKey) return send(res,500,{error:'مفتاح GEMINI_API_KEY غير مضبوط في Vercel.'});
     const messages = cleanMessages(body.messages);
-    if (!messages.some(m => m.role === "user")) return res.status(400).json({ error: "اكتب رسالة أولًا." });
-
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    if (!messages.some(m => m.role === 'user')) return send(res,400,{error:'اكتب رسالة أولًا.'});
+    const responseMode = ['listen','fun','ideas','learning'].includes(body.responseMode) ? body.responseMode : 'listen';
+    const section = String(body.section || 'vent');
+    const modePrompt = MODE_PROMPTS[responseMode] || MODE_PROMPTS[section] || MODE_PROMPTS.support;
+    const userName = String(body.userName || 'صديقي').slice(0,40);
+    const level = ['PRE-A1','A1','A2','B1','B2','C1','C2'].includes(body.context?.cefrLevel) ? body.context.cefrLevel : 'A1';
+    const lesson = String(body.context?.lesson || '').slice(0,120);
+    const tutorContext = body.context?.languageTutor ? `هذه جلسة تعليم إنجليزية. مستوى CEFR التقديري للمتعلم: ${level}. الدرس الحالي: ${lesson || 'عام'}. قيّم الفهم تدريجيًا ولا تدّع أن الاختبار القصير شهادة رسمية.` : '';
+    const system = [`اسم المستخدم: ${userName}.`,modePrompt,tutorContext,body.context?.supportive ? 'هذه محادثة داعمة؛ أعطِ الأولوية للأمان والاحتواء.' : '',SAFETY].filter(Boolean).join('\n');
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const upstream = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt(body) }] },
-        contents: messages,
-        generationConfig: { temperature: 0.78, maxOutputTokens: 700 }
-      })
-    });
-
-    const data = await upstream.json().catch(() => ({}));
-    if (!upstream.ok) {
-      return res.status(502).json({ error: "Gemini رفض الطلب.", detail: data?.error?.message || `HTTP ${upstream.status}` });
-    }
-
-    const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
-    if (!reply) return res.status(502).json({ error: "Gemini رجّع ردًا فارغًا. جرّب مرة تانية." });
-    return res.status(200).json({ reply, mode: body.section || "wans", mood: body.mood || "normal" });
-  } catch (error) {
-    return res.status(500).json({ error: "حصل خطأ داخل خدمة وَنَس.", detail: error?.message || String(error) });
-  }
+    const upstream = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:messages,generationConfig:{temperature:.75,maxOutputTokens:650}})});
+    const data = await upstream.json().catch(()=>({}));
+    if (!upstream.ok) return send(res,502,{error:'تعذر الحصول على رد من Gemini.',detail:data?.error?.message || `HTTP ${upstream.status}`});
+    const reply = data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();
+    if (!reply) return send(res,502,{error:'وصل رد فارغ؛ جرّب مرة أخرى.'});
+    return send(res,200,{reply,responseMode,section});
+  } catch (e) { return send(res,500,{error:'حصل خطأ في خدمة وَنَس.',detail:e?.message || String(e)}); }
 };
