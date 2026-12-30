@@ -1,7 +1,7 @@
 {
-  "name": "wans-vercel-gemini",
-  "version": "1.0.0",
+  "name": "wans-listen-learn-offline",
+  "version": "2.0.0",
   "private": true,
-  "description": "Arabic Wans app with a Vercel serverless Gemini API",
+  "description": "وَنَس: تجربة عربية داعمة مع ألعاب ومنهج إنجليزي يعمل محليًا وواجهة Gemini اختيارية",
   "engines": { "node": ">=18" }
 }
